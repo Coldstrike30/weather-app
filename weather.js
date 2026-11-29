@@ -12,7 +12,7 @@ renderPage();
 
 
 searchBtn.addEventListener("click", onSubmit);
-filter.addEventListener("click", filterSelect);
+filter.addEventListener("change", filterSelect);
 
 
 
@@ -166,6 +166,7 @@ async function onSubmit(e) {
         forecast.appendChild(forePrec);
         search.value = "";
         
+        buildFilterOptions();
         filterSelect();
          renderPage();
 
@@ -188,7 +189,7 @@ function renderPage() {
 function DateTransform (trans) {
 
 return trans.map(day =>  {
-    const dateObj = new Date(day.date);
+    const dateObj = new Date(day.date + 'T12:00:00');
     
     const weekday = dateObj.toLocaleDateString('en-US', {weekday: 'long'});
     const dateday = dateObj.toLocaleDateString('en-US', {weekday: 'long'});
@@ -215,9 +216,20 @@ return trans.map(day =>  {
 
 };
 
+function buildFilterOptions() {
+    filter.innerHTML = "";
+    weekdayName.forEach((day) => {
+        const opt = document.createElement('option');
+        opt.value = day.dateday;
+        opt.textContent = day.weekday;
+        filter.appendChild(opt);
+    });
+};
+
 function filterSelect() {
     hourly.innerHTML = "";
-    const selectDay =  weekdayName.find(day => day.dateday === filter.value);
+    const selectDay =  weekdayName.find(day => day.dateday === filter.value) || weekdayName[0];
+    if (!selectDay) return;
     console.log(selectDay);
 
             selectDay.formattedhours.forEach((hour) => {
