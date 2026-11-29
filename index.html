@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>JS For Beginners</title>
+    <title>SKLD Weather</title>
     <link rel="stylesheet" href="styles.css">
     <link
       rel="stylesheet"
@@ -15,102 +15,134 @@
     <div class="container">
       <header class="header">
         <img src="logo.svg" alt="SKLD logo">
-        
+
+        <nav class="nav-links">
+          <a href="#searchSection">Search</a>
+          <a href="#ForecastContainer">Forecast</a>
+          <a href="#weeklySummary">Weekly Summary</a>
+          <a href="#aboutSection">About</a>
+        </nav>
       </header>
-      <div class="Title">
-        <h1>Wetin you wan see for sky today?</h1>
-      </div>
 
-      <form class="SearchBar">
-        <div class="Search-container">
-        <i class="fa-solid fa-magnifying-glass" id="SearchIcon"></i>
-          <input
-            type="text"
-            id="searchInput"
-            placeholder="Search For a Place..."
-            class="search-input"
-          />
-        </div>
-        
-            <button type="submit" id = "SearchBtn" class="Search-Btn">Search</button>
-        
-      </form>
-      
-      <div id="ForecastContainer" class="forecast-container">
-        
-        <div class="card-container">
-       
-      <div id="Weathercard" class="card">
-       
-      </div>
+      <main>
+        <section id="searchSection" class="search-section">
+          <div class="Title">
+            <h1>What's the weather like today?</h1>
+          </div>
 
-       <div id="forecastsection" class="forecast-section">
-        
-       
-           
-        </div>
+          <form class="SearchBar">
+            <div class="Search-container">
+            <i class="fa-solid fa-magnifying-glass" id="SearchIcon"></i>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search For a Place..."
+                class="search-input"
+              />
+            </div>
 
-        <div class="daily-forecast-text">
-            <p>Daily Forecast</p>
-        </div>
+                <button type="submit" id = "SearchBtn" class="Search-Btn">Search</button>
 
-        <div id="dailyForecast" class="daily-forecast">
-          
-             
+          </form>
+        </section>
 
+        <section id="ForecastContainer" class="forecast-container">
 
-        
+          <div class="card-container">
 
+            <article id="Weathercard" class="card">
 
-        </div>
-        </div>
+            </article>
 
-        <div id="HourlyForecast" class="hourly-forecast">
-          <div id="filterGroup" class="filter-group">
-          <div class="hourly-forecast-text"><h3>Hourly Forecast</h3></div>  
+            <div id="forecastsection" class="forecast-section">
 
-        <div >
-         
-        <select id="forecastFilter" class="forecast-filter">
-          <option value="Monday">Monday</option>
-          <option value="Tuesday">Tuesday</option>
-          <option value="Wednesday">Wednesday</option>
-          <option value="Thursday">Thursday</option>
-          <option value="Friday">Friday</option>
-          <option value="Saturday">Saturday</option>
-          <option Value="Sunday">Sunday</option>
-        </select>
-      </div> 
+            </div>
 
-       </div> 
-       
-       <div id="timeTempContainer" class="time-temp-container">
+            <div class="daily-forecast-text">
+                <p>Daily Forecast</p>
+            </div>
 
-        
-        
-        
+            <div id="dailyForecast" class="daily-forecast">
 
-       </div>
+            </div>
 
-       </div>
-      
-       
+            <div id="weeklySummary" class="daily-forecast-text">
+                <p>Weekly Summary</p>
+            </div>
 
+            <div class="table-wrap">
+              <table class="weekly-table">
+                <thead>
+                  <tr>
+                    <th>Day</th>
+                    <th>Condition</th>
+                    <th>High</th>
+                    <th>Low</th>
+                    <th>Rain</th>
+                    <th>Humidity</th>
+                  </tr>
+                </thead>
+                <tbody id="weeklyTableBody">
 
-      
+                </tbody>
+              </table>
+            </div>
 
-      
+            <div class="daily-forecast-text">
+                <p>What to carry today</p>
+            </div>
 
-      </div>
-      <div id="emptyState" class="empty-state">
-        <i class="fa-solid fa-cloud"></i>
-        <h3>No forecast</h3>
-        <p>wetin you wan make i put for you?</p>
-      </div>
+            <ul id="tipsList" class="tips-list">
+
+            </ul>
+          </div>
+
+          <aside id="HourlyForecast" class="hourly-forecast">
+            <div id="filterGroup" class="filter-group">
+            <div class="hourly-forecast-text"><h3>Hourly Forecast</h3></div>
+
+            <div >
+
+            <select id="forecastFilter" class="forecast-filter">
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+              <option Value="Sunday">Sunday</option>
+            </select>
+          </div>
+
+           </div>
+
+           <div id="timeTempContainer" class="time-temp-container">
+
+           </div>
+
+          </aside>
+
+        </section>
+
+        <section id="emptyState" class="empty-state">
+          <i class="fa-solid fa-cloud"></i>
+          <h3>No forecast</h3>
+          <p>Search for a place to see the forecast</p>
+
+          <ol class="steps-list">
+            <li>Type the name of a city or town</li>
+            <li>Press Search</li>
+            <li>Pick a day to see the hourly forecast</li>
+          </ol>
+        </section>
+      </main>
+
+      <footer id="aboutSection" class="footer">
+        <p>&copy; 2026 SKLD Weather &middot; Data from <a href="https://www.weatherapi.com/" target="_blank" rel="noopener">WeatherAPI.com</a></p>
+        <a href="#searchSection">Back to top &uarr;</a>
+      </footer>
 
     </div>
-
-    
 
     <script src="weather.js"></script>
   </body>

@@ -22,6 +22,11 @@ body {
 .header {
     font-family: cursive;
     text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
     margin-bottom: 40px;
     margin-top: 20px;
     
@@ -382,12 +387,123 @@ body {
     margin-bottom: 20px;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+.nav-links {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    font-family: 'montserrat', serif;
+}
+
+.nav-links a {
+    color: rgb(221, 221, 221);
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-links a:hover {
+    background-color: rgb(39, 39, 72);
+    color: white;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin-bottom: 40px;
+    border-radius: 8px;
+    border: 1px solid hsl(235, 9%, 29%);
+}
+
+.weekly-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgb(39, 39, 72);
+    color: white;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.weekly-table th {
+    background-color: rgb(80, 80, 97);
+    color: rgb(221, 221, 221);
+    font-size: 0.80rem;
+    font-weight: 500;
+    padding: 12px 1rem;
+    white-space: nowrap;
+}
+
+.weekly-table td {
+    padding: 12px 1rem;
+    border-top: 1px solid hsl(235, 9%, 29%);
+    white-space: nowrap;
+}
+
+.weekly-table tbody tr:hover {
+    background-color: rgb(50, 50, 88);
+}
+
+.tips-list {
+    background-color: rgb(39, 39, 72);
+    border: 1px solid hsl(235, 9%, 29%);
+    border-radius: 8px;
+    color: white;
+    font-size: 0.85rem;
+    padding: 1rem 1rem 1rem 2.2rem;
+    margin-bottom: 40px;
+}
+
+.tips-list li + li {
+    margin-top: 8px;
+}
+
+.tips-list li::marker {
+    color: #4f46e5;
+}
+
+.steps-list {
+    display: inline-block;
+    text-align: left;
+    color: #999;
+    padding-left: 1.2rem;
+}
+
+.steps-list li::marker {
+    color: #4f46e5;
+    font-weight: 700;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid hsl(235, 9%, 29%);
+    margin-top: 40px;
+    padding-top: 20px;
+    color: #999;
+    font-size: 0.80rem;
+}
+
+.footer a {
+    color: rgb(221, 221, 221);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #4f46e5;
+}
+
 @media (max-width: 1000px) {
     .forecast-container {
         flex-direction: column;
     }
 
-    .forecast-container > div {
+    .forecast-container > * {
        
         width: 100%;
     }

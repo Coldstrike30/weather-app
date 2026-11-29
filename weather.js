@@ -8,6 +8,8 @@ const empty = document.getElementById('emptyState');
 const daily = document.getElementById('dailyForecast');
 const hourly = document.getElementById('timeTempContainer');
 const filter = document.getElementById('forecastFilter');
+const tableBody = document.getElementById('weeklyTableBody');
+const tipsList = document.getElementById('tipsList');
 renderPage();
 
 
@@ -47,6 +49,8 @@ async function onSubmit(e) {
     forecast.innerHTML = "";
     daily.innerHTML = "";
     hourly.innerHTML = "";
+    tableBody.innerHTML = "";
+    tipsList.innerHTML = "";
 
     const query = search.value.trim();
 
@@ -167,6 +171,8 @@ async function onSubmit(e) {
         search.value = "";
         
         buildFilterOptions();
+        buildWeeklyTable();
+        buildTips(weekdayName[0].day);
         filterSelect();
          renderPage();
 
@@ -223,6 +229,57 @@ function buildFilterOptions() {
         opt.value = day.dateday;
         opt.textContent = day.weekday;
         filter.appendChild(opt);
+    });
+};
+
+function buildWeeklyTable() {
+    weekdayName.forEach((day) => {
+        const row = document.createElement('tr');
+        const cells = [
+            day.weekday,
+            day.day.condition.text,
+            `${Math.round(day.day.maxtemp_c)}\u00B0`,
+            `${Math.round(day.day.mintemp_c)}\u00B0`,
+            `${day.day.daily_chance_of_rain}%`,
+            `${Math.round(day.day.avghumidity)}%`,
+        ];
+        cells.forEach((text, i) => {
+            const cell = document.createElement('td');
+            cell.textContent = text;
+            if (i === 2) cell.classList.add('High');
+            if (i === 3) cell.classList.add('Low');
+            row.appendChild(cell);
+        });
+        tableBody.appendChild(row);
+    });
+};
+
+function buildTips(today) {
+    const tips = [];
+
+    if (today.daily_chance_of_rain >= 50) {
+        tips.push(`Carry an umbrella, there is a ${today.daily_chance_of_rain}% chance of rain today`);
+    }
+    if (today.maxtemp_c >= 32) {
+        tips.push('It will be very hot, so drink plenty of water and wear light clothes');
+    }
+    if (today.uv >= 6) {
+        tips.push('The sun is strong today, so use sunscreen or wear a cap');
+    }
+    if (today.maxwind_kph >= 30) {
+        tips.push(`It will be windy, with gusts up to ${Math.round(today.maxwind_kph)} km/h`);
+    }
+    if (today.mintemp_c <= 18) {
+        tips.push('It may get chilly, so carry a sweater');
+    }
+    if (tips.length === 0) {
+        tips.push('The weather looks calm, enjoy your day');
+    }
+
+    tips.forEach((tip) => {
+        const item = document.createElement('li');
+        item.textContent = tip;
+        tipsList.appendChild(item);
     });
 };
 
