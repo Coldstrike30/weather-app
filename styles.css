@@ -528,3 +528,13 @@ html {
 
    
 }
+.about-us {
+    margin-top: 20px;
+}
+
+.about-text {
+    text-align: center;
+    color: rgb(221, 221, 221);
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+}
