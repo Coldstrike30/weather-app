@@ -25,10 +25,10 @@ let weekdayName =[];
 
 async function fetchData(query) {
   try {
-    const response = await fetch(`https://api.weatherapi.com/v1/forecast.json?key=3ece03829e6540d6a27101023260602&q=${query}&days=7&aqi=no&alerts=no`);
+    const response = await fetch(`https://api.weatherapi.com/v1/forecast.json?key=3ece03829e6540d6a27101023260602&q=${encodeURIComponent(query)}&days=7&aqi=no&alerts=no`);
 
     if (!response.ok) {
-      throw new Error("Location not found");
+      return { error: "Location not found" };
     }
 
     const data = await response.json();
@@ -36,7 +36,7 @@ async function fetchData(query) {
 
   } catch (error) {
     console.error(error);
-    return null;
+    return { error: "Couldn't reach the weather service. Check your internet connection and try again." };
   }
 }
 
@@ -66,8 +66,8 @@ async function onSubmit(e) {
 
 
 
-    if (!result) {
-    alert("Location not found");
+    if (result.error) {
+    alert(result.error);
      renderPage(); 
     return;
 }
@@ -89,6 +89,7 @@ async function onSubmit(e) {
                 return {
                     time,
                     temp: hourObj.temp_c,
+                    emoji: weatherEmoji(hourObj.condition.code, hourObj.is_day),
                 };
                 
         });
@@ -115,7 +116,7 @@ async function onSubmit(e) {
         
     const current = document.createElement('div');
     current.classList.add('emoji-temp');
-    current.innerHTML = `<P class = "Emoji">☀️</P>
+    current.innerHTML = `<P class = "Emoji">${weatherEmoji(result.current.condition.code, result.current.is_day)}</P>
         <p id = "TodayTemp" class = "Temp"> ${Math.round(result.current.temp_c)}&deg; </p>
         </div>`;
     const foreTemp = document.createElement('div');
@@ -150,7 +151,7 @@ async function onSubmit(e) {
     const dailyCard = document.createElement('button');
     dailyCard.classList.add('daily-card');
     dailyCard.innerHTML = `<p>${cards.weekday}</p>
-                    <span id="dailyEmoji">☀️</span>
+                    <span id="dailyEmoji">${weatherEmoji(cards.day.condition.code, 1)}</span>
                     <span class="highLow">
                       <span id="tueHigh" class="High">${Math.round(cards.day.maxtemp_c)}&deg;</span>
                       <span id="tuelOW" class="Low">${Math.round(cards.day.mintemp_c)}&deg;</span>
@@ -293,7 +294,7 @@ function filterSelect() {
             const timeTemp = document.createElement('button');;
             timeTemp.classList.add('time-temp');
             timeTemp.innerHTML = `<div class="hourly-emoji">
-            <span id="hourlyEmoji">☀️</span>
+            <span id="hourlyEmoji">${hour.emoji}</span>
             <p id="hourlyTime">${hour.time}</p>
 
             </div>
@@ -311,3 +312,27 @@ function filterSelect() {
 
 
 
+
+const RAIN_CODES = [1063, 1150, 1153, 1180, 1183, 1186, 1189, 1192, 1195, 1240, 1243, 1246];
+const STORM_CODES = [1087, 1273, 1276, 1279, 1282];
+const SNOW_CODES = [1066, 1069, 1072, 1114, 1117, 1168, 1171, 1198, 1201, 1204, 1207, 1210, 1213, 1216, 1219, 1222, 1225, 1237, 1249, 1252, 1255, 1258, 1261, 1264];
+const FOG_CODES = [1030, 1135, 1147];
+
+function weatherType(code, isDay) {
+    if (STORM_CODES.includes(code)) return 'storm';
+    if (RAIN_CODES.includes(code)) return 'rain';
+    if (SNOW_CODES.includes(code)) return 'snow';
+    if (FOG_CODES.includes(code)) return 'fog';
+    if (code === 1006 || code === 1009) return 'cloudy';
+    if (!isDay) return 'night';
+    if (code === 1003) return 'partly';
+    return 'sunny';
+};
+
+function weatherEmoji(code, isDay) {
+    const emojis = {
+        storm: '⛈️', rain: '🌧️', snow: '❄️', fog: '🌫️',
+        cloudy: '☁️', night: '🌙', partly: '⛅', sunny: '☀️',
+    };
+    return emojis[weatherType(code, isDay)];
+};
